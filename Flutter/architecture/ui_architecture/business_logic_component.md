@@ -122,41 +122,42 @@ final todoBlocInstance = TodoBloc(todoUseCasesInstance);
 프레젠테이션 계층에서 Bloc의 상태에 따라 UI를 빌드하는 데 BlocBuilder, BlocListener, BlocConsumer를 사용한다.
 
 ```dart
-clsss TodoListScreen extends StatelessWidget {
+class TodoListScreen extends StatelessWidget {
   const new({super.key});
-  
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Todo List')
+          title: const Text('Todo List')
       ),
       // TodoBloc의 변경된 상태 수신
       body: BlocBuilder<TodoBloc, TodoState>( // <--
-        builder: (context, state) {
-          if (state is TodosLoading) {
-            
-          } else if (state is TodosLoaded) { // <--
-            return ListView(
-              children: state.todos.map((element) => Text(element.title)).toList()
-            );
-          } else {
-            return Column(
-              children: [
-                const Text('Something went wrong'),
-                ElevatedButton(
-                  onPressed: () {
-                    // 필요에 따라 이벤트 추가
-                    BlocProvider.of<TodoBloc>(context).add(
-                      LoadTodos(),
-                    ),
-                  },
-                  child: const Text('Retry'),
-                ),
-              ],
-            );
+          builder: (context, state) {
+            if (state is TodosLoading) {
+
+            } else if (state is TodosLoaded) { // <--
+              return ListView(
+                  children: state.todos.map((element) => Text(element.title)).toList()
+              );
+            } else {
+              return Column(
+                children: [
+                  const Text('Something went wrong'),
+                  ElevatedButton(
+                    onPressed: () {
+                      // 필요에 따라 이벤트 추가
+                      BlocProvider.of<TodoBloc>(context).add(
+                        LoadTodos(),
+                      )
+                      ,
+                    },
+                    child: const Text('Retry'),
+                  ),
+                ],
+              );
+            }
           }
-        }
       ),
     );
   }
